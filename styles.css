@@ -1,0 +1,446 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+#app {
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 0 10px 20px;
+}
+
+/* Навигация */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #2d3748;
+    margin-bottom: 20px;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo {
+    font-size: 24px;
+}
+
+.brand-name {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-balance {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+#balance {
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+#nft-count {
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Экранная система */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+.screen-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.back-btn {
+    background: none;
+    border: none;
+    color: #60a5fa;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px;
+}
+
+/* Главный экран */
+.welcome-section {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.welcome-section h1 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.welcome-section p {
+    opacity: 0.8;
+}
+
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+}
+
+.stat-icon {
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.stat-label {
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.game-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.game-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 15px;
+    padding: 20px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.2s;
+}
+
+.game-btn.large {
+    grid-column: span 2;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.game-btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-icon {
+    font-size: 24px;
+}
+
+/* Кейсы */
+.cases-grid {
+    display: grid;
+    gap: 15px;
+}
+
+.case-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.case-item:hover {
+    transform: translateY(-2px);
+}
+
+.case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.case-name {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.case-price {
+    color: #fbbf24;
+    font-weight: bold;
+}
+
+.case-description {
+    opacity: 0.8;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.open-case-btn {
+    background: #10b981;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+}
+
+/* Ракета */
+.rocket-game {
+    text-align: center;
+}
+
+.rocket-display {
+    position: relative;
+    height: 200px;
+    margin-bottom: 30px;
+}
+
+.rocket {
+    font-size: 60px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: bottom 2s ease-in-out;
+}
+
+.multiplier {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 24px;
+    font-weight: bold;
+    color: #fbbf24;
+}
+
+.rocket-controls {
+    margin-bottom: 30px;
+}
+
+.bet-input {
+    margin-bottom: 15px;
+}
+
+.bet-input label {
+    display: block;
+    margin-bottom: 5px;
+    opacity: 0.8;
+}
+
+.bet-input input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    font-size: 16px;
+}
+
+.action-btn {
+    background: #3b82f6;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 30px;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 10px;
+    transition: background 0.2s;
+}
+
+.action-btn:disabled {
+    background: #6b7280;
+    cursor: not-allowed;
+}
+
+.action-btn.secondary {
+    background: #10b981;
+}
+
+.action-btn:hover:not(:disabled) {
+    background: #2563eb;
+}
+
+/* Профиль */
+.profile-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+}
+
+.avatar {
+    font-size: 40px;
+}
+
+.profile-details h3 {
+    margin-bottom: 5px;
+}
+
+.profile-stats {
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+}
+
+/* NFT Grid */
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.nft-item {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+}
+
+.nft-image {
+    width: 60px;
+    height: 60px;
+    background: #374151;
+    border-radius: 10px;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.nft-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.nft-rarity {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-bottom: 5px;
+}
+
+.nft-value {
+    color: #fbbf24;
+    font-weight: bold;
+}
+
+/* Уведомления и история */
+.notifications-list,
+.history-list,
+.transaction-list {
+    margin-top: 15px;
+}
+
+.notification-item,
+.history-item,
+.transaction-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+/* Апгрейды */
+.upgrade-slots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.upgrade-slot {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px dashed #4b5563;
+    border-radius: 10px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.upgrade-slot.filled {
+    border-style: solid;
+    border-color: #10b981;
+}
+
+.upgrade-result {
+    min-height: 60px;
+    margin: 20px 0;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    text-align: center;
+}
+
+/* Адаптивность */
+@media (max-width: 380px) {
+    .quick-stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .game-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-btn.large {
+        grid-column: span 1;
+    }
+}
